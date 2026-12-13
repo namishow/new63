@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日本史探究 小テスト：日中戦争（ファシズムの台頭と戦時体制の強化）</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'M PLUS Rounded 1c', sans-serif;
+            background: linear-gradient(135deg, #450a0a 0%, #0f172a 55%, #1e293b 100%);
+            min-height: 100vh;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+    </style>
+</head>
+<body class="text-gray-800 flex flex-col justify-between min-h-screen p-3 md:p-6">
+
+    <!-- Header -->
+    <header class="max-w-3xl mx-auto w-full text-center my-3">
+        <div class="inline-flex items-center gap-1.5 bg-amber-300 text-slate-950 text-xs font-extrabold px-3 py-1 rounded-full mb-2 shadow">
+            <i class="fa-solid fa-landmark"></i> 高校日本史探究 プリントNo.63 完全網羅
+        </div>
+        <h1 class="text-2xl md:text-3xl font-extrabold text-white tracking-wide flex items-center justify-center gap-2">
+            <span>日中戦争マスタークイズ</span>
+        </h1>
+        <p class="text-rose-100 text-xs md:text-sm mt-1">ファシズムの台頭（血盟団・五一五・滝川・天皇機関説・相沢・二二六事件）・広田／林内閣・盧溝橋事件と第1〜3次近衛声明・国家総動員法と企画院まで完全攻略！</p>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-2xl mx-auto w-full flex-grow flex items-center justify-center">
+
+        <!-- START SCREEN -->
+        <div id="start-screen" class="glass-card rounded-3xl p-6 md:p-8 shadow-2xl w-full text-center transition-all duration-300">
+            <div class="text-5xl text-rose-800 mb-3 flex justify-center gap-3">
+                <i class="fa-solid fa-shield-halved"></i><i class="fa-solid fa-scroll"></i>
+            </div>
+            <h2 class="text-2xl font-black text-gray-800 mb-2">日中戦争 全24問マスタークイズ</h2>
+            <p class="text-gray-600 text-xs md:text-sm mb-5 leading-relaxed">
+                プリントNo.63（全2ページ）の全範囲（日本ファシズムの特徴・三月事件・十月事件・血盟団事件・五・一五事件・滝川事件・陸軍パンフレット問題・天皇機関説問題と国体明徴声明・相沢事件と皇道派vs統制派・二・二六事件・広田弘毅内閣と林銑十郎内閣・西安事件と盧溝橋事件・南京事件と重慶遷都・第1〜3次近衛声明と汪兆銘政権・張鼓峰事件・国民精神総動員運動・企画院・国家総動員法と関係勅令・電力国家管理法・配給制／切符制・生産指数の推移グラフ）を徹底網羅した4択小テストです！
+            </p>
+
+            <div class="bg-rose-50/90 rounded-2xl p-4 mb-6 text-left border border-rose-200">
+                <h3 class="font-bold text-rose-950 text-xs md:text-sm mb-2 flex items-center gap-1.5">
+                    <i class="fa-solid fa-star text-rose-700"></i> このクイズの特徴
+                </h3>
+                <ul class="text-xs text-rose-950 space-y-1.5">
+                    <li><i class="fa-solid fa-check text-green-600 mr-1"></i> Web Audio APIによるBGM・正解／不正解効果音付き（消音切替可）</li>
+                    <li><i class="fa-solid fa-check text-green-600 mr-1"></i> <b>出題順・正解の選択肢番号（1〜4番）は毎回完全ランダムシャッフル！</b></li>
+                    <li><i class="fa-solid fa-check text-green-600 mr-1"></i> 試験後に復習できる「プリント63要点まとめ」カード付き</li>
+                </ul>
+            </div>
+
+            <button onclick="startQuiz()" class="pulse-animation w-full bg-gradient-to-r from-rose-900 to-slate-900 hover:from-rose-800 hover:to-slate-800 text-white font-black text-lg py-3.5 px-8 rounded-2xl shadow-lg hover:shadow-rose-500/40 transition-all flex items-center justify-center gap-2">
+                <i class="fa-solid fa-play"></i> テストを開始する！
+            </button>
+        </div>
+
+        <!-- QUIZ SCREEN -->
+        <div id="quiz-screen" class="glass-card rounded-3xl p-5 md:p-7 shadow-2xl w-full hidden transition-all duration-300">
+            <!-- Progress & Stats -->
+            <div class="flex justify-between items-center mb-3 pb-3 border-b border-gray-200">
+                <div class="flex items-center gap-2">
+                    <span id="question-number" class="bg-rose-800 text-white text-xs font-bold px-3 py-1 rounded-full">Q.1 / 24</span>
+                    <span id="combo-badge" class="hidden bg-amber-500 text-slate-950 text-xs font-bold px-2 py-0.5 rounded-full animate-bounce">
+                        <i class="fa-solid fa-fire"></i> <span id="combo-count">0</span> コンボ!
+                    </span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button id="sound-toggle-btn" onclick="toggleSound()" title="効果音・BGMオン/オフ" class="text-gray-500 hover:text-rose-800 text-sm px-2 py-1 rounded-lg bg-gray-100">
+                        <i id="sound-icon" class="fa-solid fa-volume-high"></i>
+                    </button>
+                    <div class="text-sm font-bold text-gray-600">
+                        スコア: <span id="current-score" class="text-rose-800 font-black text-lg">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="w-full bg-gray-200 rounded-full h-2 mb-5 overflow-hidden">
+                <div id="progress-bar" class="bg-rose-700 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+
+            <!-- Question Text -->
+            <div class="mb-5">
+                <span id="question-category" class="text-xs font-bold text-rose-800 tracking-wider uppercase">日中戦争 (No.63)</span>
+                <h3 id="question-text" class="text-base md:text-lg font-bold text-gray-800 mt-1 leading-snug whitespace-pre-line">
+                    問題文がここに入ります。
+                </h3>
+            </div>
+
+            <!-- Options -->
+            <div id="options-container" class="space-y-2.5 mb-5">
+                <!-- Option buttons generated by JS -->
+            </div>
+
+            <!-- Feedback Area (Explanation) -->
+            <div id="explanation-card" class="hidden bg-slate-900 text-white rounded-2xl p-4 mb-4 border border-slate-700">
+                <div class="flex items-center gap-2 mb-1">
+                    <span id="result-icon" class="text-xl"></span>
+                    <h4 id="result-text" class="font-extrabold text-sm md:text-base">正解！</h4>
+                </div>
+                <p id="explanation-text" class="text-xs md:text-sm text-slate-300 leading-relaxed">
+                    解説文がここに入ります。
+                </p>
+            </div>
+
+            <!-- Next Button -->
+            <button id="next-btn" onclick="nextQuestion()" class="hidden w-full bg-slate-950 hover:bg-slate-800 text-white font-bold py-3 px-6 rounded-xl shadow transition-all flex items-center justify-center gap-2">
+                次へ進む <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+
+        <!-- RESULT SCREEN -->
+        <div id="result-screen" class="glass-card rounded-3xl p-6 md:p-8 shadow-2xl w-full text-center hidden transition-all duration-300">
+            <div id="result-badge" class="inline-block p-4 rounded-full bg-amber-100 text-amber-700 text-4xl mb-3 shadow-inner">
+                <i class="fa-solid fa-trophy"></i>
+            </div>
+            <h2 class="text-2xl font-black text-gray-800 mb-1">テスト結果</h2>
+            <p id="result-rank" class="text-xs md:text-sm font-bold text-rose-800 mb-4">ランク判定中...</p>
+
+            <div class="bg-rose-50/90 rounded-2xl p-5 mb-5 border border-rose-200">
+                <div class="text-xs text-rose-900 font-bold uppercase tracking-wider mb-1">最終スコア</div>
+                <div class="text-4xl md:text-5xl font-black text-slate-950 mb-1">
+                    <span id="final-score">0</span> <span class="text-base font-normal text-rose-900">/ 100 点</span>
+                </div>
+                <p id="correct-count-text" class="text-xs text-rose-950">24問中 0問 正解</p>
+            </div>
+
+            <div id="result-comment" class="bg-white p-4 rounded-xl border border-gray-200 text-xs md:text-sm text-gray-700 mb-5 text-left leading-relaxed">
+                コメント
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2.5">
+                <button onclick="startQuiz()" class="flex-1 bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 px-4 rounded-xl shadow transition-all flex items-center justify-center gap-2 text-sm">
+                    <i class="fa-solid fa-rotate-right"></i> もう一度挑戦
+                </button>
+                <button onclick="toggleMnemonicsModal()" class="flex-1 bg-rose-800 hover:bg-rose-700 text-white font-bold py-3 px-4 rounded-xl shadow transition-all flex items-center justify-center gap-2 text-sm">
+                    <i class="fa-solid fa-lightbulb"></i> プリント63要点まとめ
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="max-w-3xl mx-auto w-full text-center mt-4 text-rose-100/80 text-xs">
+        高校日本史探究 授業プリントNo.63「日中戦争」対応クイズアプリ
+    </footer>
+
+    <!-- Mnemonics Modal (暗記ポイント) -->
+    <div id="mnemonics-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl relative max-h-[85vh] overflow-y-auto">
+            <button onclick="toggleMnemonicsModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 text-xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h3 class="text-lg font-black text-gray-800 mb-1 flex items-center gap-2">
+                <i class="fa-solid fa-key text-rose-800"></i> 日中戦争（プリントNo.63）要点まとめ
+            </h3>
+            <p class="text-xs text-gray-500 mb-4">ファシズムの台頭・日中戦争の長期化・総力戦体制の構築を整理しよう！</p>
+
+            <div class="space-y-2.5 text-xs text-gray-700">
+                <div class="p-3 bg-rose-50 rounded-xl border border-rose-200">
+                    <span class="font-bold text-rose-950 block mb-1">⚔️ 1. 日本ファシズムの台頭と二・二六事件（1931〜1936年）</span>
+                    <ul class="list-disc list-inside space-y-1 text-rose-950">
+                        <li><b>特徴</b>：独伊のような大衆運動ではなく、<b>北一輝</b>の思想（『日本改造法案大綱』）の影響を受けた中堅・青年将校など<b>軍部主導</b>で進行。</li>
+                        <li><b>テロ・思想弾圧</b>：<b>三月事件・十月事件</b>（1931・桜会クーデター未遂）→<b>血盟団事件</b>（1932・井上日召・一人一殺で井上準之助と団琢磨暗殺）→<b>五・一五事件</b>（1932・犬養毅暗殺・政党内閣断絶）→<b>滝川事件</b>（1933・京大教授滝川幸辰休職）→<b>陸軍パンフレット問題</b>（1934・『国防の本義と其強化の提唱』「たたかいは創造の父、文化の母」）→<b>天皇機関説問題</b>（1935・美濃部達吉貴族院議員辞職・<b>国体明徴声明</b>）。</li>
+                        <li><b>皇道派 vs 統制派</b>：<b>相沢事件</b>（1935・皇道派の相沢三郎が統制派の永田鉄山軍務局長を斬殺）→<b>二・二六事件</b>（1936.2.26・皇道派青年将校が千余名の兵と反乱し高橋是清蔵相・斎藤実内大臣・渡辺錠太郎教育総監らを殺害→鎮圧後に<b>統制派</b>が主導権を確立）。</li>
+                    </ul>
+                </div>
+                <div class="p-3 bg-amber-50 rounded-xl border border-amber-200">
+                    <span class="font-bold text-amber-950 block mb-1">🌏 2. 軍部の政治進出と日中戦争の長期化（1936〜1940年）</span>
+                    <ul class="list-disc list-inside space-y-1 text-amber-950">
+                        <li><b>広田弘毅内閣（1936）</b>：<b>軍部大臣現役武官制の復活</b>（1936.5）・「広義国防国家」建設・華北分離方針・<b>日独防共協定</b>締結（1936.11）。続く<b>林銑十郎内閣</b>は「軍財抱合」を推進。</li>
+                        <li><b>日中戦争の勃発（1937）</b>：<b>西安事件</b>（1936.12・張学良）を機に第2次国共合作・抗日民族統一戦線が成立。第1次<b>近衛文麿</b>内閣下の1937年7月7日、<b>盧溝橋事件</b>で日中全面戦争へ突入（第2次上海事変→12月首都南京占領・<b>南京事件</b>→国民政府は<b>重慶</b>へ遷都し援蔣ルートで徹底抗戦）。</li>
+                        <li><b>3度の近衛声明</b>：①<b>第1次近衛声明</b>（1938.1）「<b>国民政府ヲ対手トセズ</b>」（和平の道を閉ざす）→②<b>第2次近衛声明</b>（1938.11）「<b>東亜新秩序</b>」建設表明（重慶を脱出した<b>汪兆銘</b>が1940.3南京に新国民政府〔傀儡政権〕を樹立）→③<b>第3次近衛声明</b>（1938.12）近衛三原則。この間、日ソ国境では<b>張鼓峰事件</b>（1938）・<b>ノモンハン事件</b>（1939）が発生。</li>
+                    </ul>
+                </div>
+                <div class="p-3 bg-slate-100 rounded-xl border border-slate-300">
+                    <span class="font-bold text-slate-900 block mb-1">🏭 3. 戦時体制の強化と総力戦の仕組み（1937〜1938年〜）</span>
+                    <ul class="list-disc list-inside space-y-1 text-slate-900">
+                        <li><b>国民精神総動員運動（1937〜）</b>：「ぜいたくは敵だ」などのスローガンで国民生活を統制。日用品の<b>配給制・切符制</b>（衣料切符・米穀通帳など）へ移行。</li>
+                        <li><b>企画院（1937創設）</b>：内閣調査局（初代長官吉田茂）→企画庁を経て設立された「経済の参謀本部」（革新官僚の拠点・物資動員計画・生産拡充計画）。1941年に企画院事件（和田博雄ら逮捕）。</li>
+                        <li><b>国家総動員法（1938制定）</b>：戦時に際し政府が議会の協賛なしに<b>勅令</b>のみで人的・物的資源（労務・物資・資金・言論出版）を統制でき、帝国議会の審議権が形骸化。関係勅令＝<b>国民徴用令・価格等統制令・賃金統制令・重要産業団体令・工場事業場管理令</b>。同年、<b>電力国家管理法</b>（日本発送電設立）も制定。</li>
+                    </ul>
+                </div>
+            </div>
+
+            <button onclick="toggleMnemonicsModal()" class="w-full mt-5 bg-slate-900 text-white font-bold py-2.5 rounded-xl text-sm">
+                閉じる
+            </button>
+        </div>
+    </div>
+
+    <!-- JavaScript Sound & Quiz Logic -->
+    <script>
+        // ==========================================
+        // Web Audio API Sound & BGM Engine
+        // ==========================================
+        const sound = {
+            ctx: null,
+            isMuted: false,
+            bgmTimer: null,
+            bgmStep: 0,
+
+            init() {
+                if (!this.ctx) {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    this.ctx = new AudioCtx();
+                }
+                if (this.ctx.state === 'suspended') {
+                    this.ctx.resume();
+                }
+            },
+
+            playTone(freq, type, duration, delay = 0, gainVal = 0.15) {
+                if (this.isMuted) return;
+                this.init();
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, this.ctx.currentTime + delay);
+
+                gain.gain.setValueAtTime(gainVal, this.ctx.currentTime + delay);
+                gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + delay + duration);
+
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start(this.ctx.currentTime + delay);
+                osc.stop(this.ctx.currentTime + delay + duration);
+            },
+
+            startBGM() {
+                this.stopBGM();
+                if (this.isMuted) return;
+                const melody = [329.63, 392.00, 440.00, 493.88, 440.00, 392.00, 329.63, 293.66];
+                this.bgmStep = 0;
+                this.bgmTimer = setInterval(() => {
+                    if (this.isMuted) return;
+                    const freq = melody[this.bgmStep % melody.length];
+                    this.playTone(freq, 'sine', 0.25, 0, 0.032);
+                    this.bgmStep++;
+                }, 400);
+            },
+
+            stopBGM() {
+                if (this.bgmTimer) {
+                    clearInterval(this.bgmTimer);
+                    this.bgmTimer = null;
+                }
+            },
+
+            playCorrect() {
+                this.playTone(523.25, 'triangle', 0.14, 0, 0.22);    // C5
+                this.playTone(659.25, 'triangle', 0.14, 0.09, 0.22); // E5
+                this.playTone(783.99, 'triangle', 0.28, 0.18, 0.25); // G5
+            },
+
+            playWrong() {
+                this.playTone(233.08, 'sawtooth', 0.18, 0, 0.16);    // Bb3
+                this.playTone(174.61, 'sawtooth', 0.32, 0.14, 0.16); // F3
+            },
+
+            playFinish() {
+                this.stopBGM();
+                const notes = [523.25, 659.25, 783.99, 1046.50];
+                notes.forEach((n, i) => {
+                    this.playTone(n, 'triangle', 0.25, i * 0.11, 0.22);
+                });
+            }
+        };
+
+        function toggleSound() {
+            sound.isMuted = !sound.isMuted;
+            const icon = document.getElementById('sound-icon');
+            if (sound.isMuted) {
+                icon.className = 'fa-solid fa-volume-xmark text-red-500';
+                sound.stopBGM();
+            } else {
+                icon.className = 'fa-solid fa-volume-high';
+                sound.init();
+                if (!quizScreen.classList.contains('hidden')) {
+                    sound.startBGM();
+                }
+            }
+        }
+
+        // ==========================================
+        // Master Quiz Data (24 Questions - Sheet No.63)
+        // ==========================================
+        const rawQuizData = [
+            {
+                category: "1. 日本ファシズムの特徴 (No.63)",
+                question: "1930年代の日本で台頭したファシズムの特徴について、イタリアのファシスト党やドイツのナチスと比較した際の最も重要な違いはどれか？",
+                correctAnswer: "下からの大衆運動による政党結成ではなく、北一輝の思想などの影響を受けた中堅・青年将校ら「軍部の主導」によって上から推進されたこと。",
+                dummyAnswers: [
+                    "普通選挙を通じて無産政党が衆議院の単独過半数を獲得し、議会制民主主義の手続きのみで実現したこと。",
+                    "財閥や地主が中心となって全国的な労働組合を組織し、君主制を廃止して共和制を樹立したこと。",
+                    "国際連盟の強い指導と財政援助のもと、アメリカ型の自由主義経済を徹底したこと。"
+                ],
+                explanation: "日本のファシズム（軍部ファシズム）は、独伊のような大衆的ファシスト政党が政権を握るのではなく、既存の大日本帝国憲法の枠組みを利用しつつ「軍部の主導」で進められた点が特徴です！"
+            },
+            {
+                category: "2. 1931〜1932年のテロ・クーデター事件 (No.63)",
+                question: "1931年の三月事件・十月事件（桜会によるクーデター未遂）に続き、1932年2〜3月に井上日召らが「一人一殺主義」を掲げて前蔵相・井上準之助と三井合名理事長・団琢磨を暗殺した事件は何か？",
+                correctAnswer: "血盟団事件（けつめいだんじけん）",
+                dummyAnswers: [
+                    "五・一五事件",
+                    "相沢事件",
+                    "大逆事件"
+                ],
+                explanation: "日蓮宗の僧侶・井上日召が率いる民間右翼「血盟団」は、1932年2月に井上準之助（前蔵相）、3月に団琢磨（三井合名理事長）を暗殺し（血盟団事件）、続く5月の五・一五事件へとつながりました！"
+            },
+            {
+                category: "3. 五・一五事件と政党内閣の断絶（1932年） (No.63)",
+                question: "1932（昭和7）年5月15日、海軍青年将校や陸軍士官学校生徒らが首相官邸を襲撃して犬養毅首相を暗殺した「五・一五事件」の政治的影響として最も重要なものはどれか？",
+                correctAnswer: "1924年の加藤高明内閣以来8年間続いた政党内閣の慣行（「憲政の常道」）が断絶し、以後、斎藤実らによる挙国一致内閣が続いたこと。",
+                dummyAnswers: [
+                    "事件を機に軍部が政治から完全に撤退し、立憲政友会と立憲民政党の二大政党制が戦後まで続いたこと。",
+                    "普通選挙法が廃止され、再び直接国税15円以上の制限選挙に戻されたこと。",
+                    "直ちに国際連盟への復帰が宣言され、満州国が中華民国に返還されたこと。"
+                ],
+                explanation: "五・一五事件で犬養毅首相が暗殺されたのち、元老・西園寺公望は政党総裁ではなく海軍大将の斎藤実を後継首相に推薦したため、戦前の政党内閣はここで途絶えました！"
+            },
+            {
+                category: "4. 自由主義思想への弾圧：滝川事件（1933年） (No.63)",
+                question: "1933（昭和8）年、斎藤実内閣の鳩山一郎文相が、京都帝国大学教授の刑法学説（『刑法読本』など）を共産主義的・反国家的であると非難して休職処分にし、法学部教授陣が総辞職して抗議した事件は何か？",
+                correctAnswer: "滝川事件（たきがわじけん：滝川幸辰の休職処分）",
+                dummyAnswers: [
+                    "森戸事件（森戸辰男のクロポトキン論文筆禍）",
+                    "天皇機関説問題（美濃部達吉の貴族院議員辞職）",
+                    "企画院事件（和田博雄・勝間田清一らの逮捕）"
+                ],
+                explanation: "1933年の「滝川事件」（京大法学部教授・滝川幸辰の休職処分）は、社会主義・共産主義だけでなく自由主義的な学問・思想まで国家権力が弾圧し始めた画期となりました！"
+            },
+            {
+                category: "5. 陸軍パンフレット問題（1934年）の史料読解 (No.63)",
+                question: "1934（昭和9）年に陸軍省新聞班が配布し、政治・経済・国民生活のすべてを国防中心に統制する「広義国防」を主張したパンフレットの書名と、その冒頭の有名な一節の組み合わせはどれか？",
+                correctAnswer: "書名：『国防の本義と其強化の提唱』 ／ 一節：「たたかいは創造の父、文化の母である」",
+                dummyAnswers: [
+                    "書名：『日本改造法案大綱』 ／ 一節：「民法出デテ忠孝亡ブ」",
+                    "書名：『国体の本義』 ／ 一節：「国民政府ヲ対手トセズ」",
+                    "書名：『憲法講話』 ／ 一節：「ぜいたくは敵だ」"
+                ],
+                explanation: "プリントNo.63の史料『国防の本義と其強化の提唱』（1934）は、「たたかいは創造の父、文化の母である」という書き出しで総力戦のための国家改造を唱え、政党や財界に大きな衝撃を与えました！"
+            },
+            {
+                category: "6. 天皇機関説問題と国体明徴声明（1935年） (No.63)",
+                question: "1935（昭和10）年、貴族院議員の菊池武夫や軍部・右翼が東京帝国大学名誉教授・美濃部達吉の「天皇機関説」を攻撃した際、岡田啓介内閣が2度にわたって発表した声明の名称と趣旨はどれか？",
+                correctAnswer: "声明：国体明徴声明 ／ 趣旨：「大日本帝国統治の大権は儼（げん）として天皇に存す」とし、天皇機関説を公式に排撃した。",
+                dummyAnswers: [
+                    "声明：超然主義演説 ／ 趣旨：政府は政党の外部に立ち不偏不党の道を守るべきであると宣言した。",
+                    "声明：人間宣言 ／ 趣旨：天皇と国民の紐帯は神話や伝説によるものではないと宣言した。",
+                    "声明：近衛三原則 ／ 趣旨：善隣友好・共同防共・経済提携による東亜新秩序建設を宣言した。"
+                ],
+                explanation: "美濃部達吉の著書『憲法撮要』などは発禁となり、美濃部は貴族院議員を辞職しました。岡田内閣は軍部・右翼の圧力に屈して「国体明徴声明」（1935年8月・10月）を出し、大正デモクラシーの理論的支柱であった天皇機関説を否定しました！"
+            },
+            {
+                category: "7. 陸軍内部の派閥抗争：皇道派 vs 統制派と相沢事件 (No.63)",
+                question: "1930年代の陸軍内部における「皇道派」と「統制派」の対立、および1935年の「相沢事件」に関する記述として、正しいものはどれか？",
+                correctAnswer: "荒木貞夫・真崎甚三郎らを中心とする皇道派は青年将校の直接行動による天皇親政をめざし、1935年には皇道派の相沢三郎中佐が統制派の中心人物・永田鉄山軍務局長を斬殺する相沢事件を起こした。",
+                dummyAnswers: [
+                    "永田鉄山・東条英機らの皇道派は財閥や革新官僚と提携して総力戦体制をめざし、相沢事件で荒木貞夫を暗殺した。",
+                    "皇道派と統制派はともに軍縮と国際協調を掲げ、満州国の返還を求めて協力した。",
+                    "相沢事件は海軍の青年将校が犬養毅首相を襲撃した事件であり、陸軍とは無関係であった。"
+                ],
+                explanation: "【皇道派】荒木貞夫・真崎甚三郎ら（隊付き青年将校中心・直接行動で国家改造） vs 【統制派】永田鉄山・東条英機ら（陸軍省や参謀本部の中堅幕僚中心・革新官僚や財界と提携して総力戦体制構築）の対立が激化し、相沢事件（1935.8）が発生しました！"
+            },
+            {
+                category: "8. 二・二六事件（1936年）の経過と結果 (No.63)",
+                question: "1936（昭和11）年2月26日、皇道派の青年将校らが千余名の兵を率いて反乱を起こした「二・二六事件」で殺害された人物と、事件後の陸軍内の変化の組み合わせとして正しいものはどれか？",
+                correctAnswer: "殺害された重臣：高橋是清蔵相・斎藤実内大臣・渡辺錠太郎教育総監ら ／ 変化：皇道派が一掃され、統制派が陸軍の主導権を確立した。",
+                dummyAnswers: [
+                    "殺害された重臣：岡田啓介首相・西園寺公望元老・近衛文麿貴族院議長 ／ 変化：皇道派が政権を掌握し、昭和維新内閣を樹立した。",
+                    "殺害された重臣：井上準之助前蔵相・団琢磨理事長 ／ 変化：陸軍が解散され、海軍単独の国防体制となった。",
+                    "殺害された重臣：幣原喜重郎外相・若槻礼次郎前首相 ／ 変化：ワシントン海軍軍備制限条約へ復帰した。"
+                ],
+                explanation: "二・二六事件では岡田啓介首相は秘書官の身代わりで危うく難を逃れましたが、高橋是清蔵相・斎藤実内大臣・渡辺錠太郎教育総監らが殺害されました。反乱鎮圧後、皇道派は粛清され、「統制派」が陸軍の主導権を握って政治発言力を飛躍的に強めました！"
+            },
+            {
+                category: "9. 広田弘毅内閣（1936〜1937年）の政策 (No.63)",
+                question: "二・二六事件で総辞職した岡田啓介内閣のあとに成立した「広田弘毅内閣」が行った政策として、誤っているものはどれか？",
+                correctAnswer: "軍部大臣現役武官制を廃止し、文官の陸軍大臣・海軍大臣の就任を認めた。",
+                dummyAnswers: [
+                    "1936年5月に軍部大臣現役武官制を復活させ、軍部が内閣の生殺与奪の権を握る仕組みを作った。",
+                    "「広義国防国家」の建設と華北分離の方針（「国策の基準」）を決定した。",
+                    "1936年11月にドイツとの間で日独防共協定を締結した（のちイタリアも参加し日独伊防共協定へ）。"
+                ],
+                explanation: "1913年の第1次山本権兵衛内閣で現役制が廃止されていた「軍部大臣現役武官制」を、広田弘毅内閣が1936年5月に復活させました！これにより陸海軍の同意なしには組閣も内閣存続もできなくなりました。"
+            },
+            {
+                category: "10. 林銑十郎内閣の「軍財抱合」 (No.63)",
+                question: "広田弘毅内閣総辞職後、組閣の大命を受けた宇垣一成が陸軍の反対（軍部大臣現役武官制）で流産したのちに成立した「林銑十郎内閣」が推進した、軍部の軍拡要求と財界の利益を結びつける政策スローガンを何というか？",
+                correctAnswer: "軍財抱合（ぐんざいほうごう）",
+                dummyAnswers: [
+                    "閥族打破・憲政擁護",
+                    "政費節減・民力休養",
+                    "和魂洋才・富国強兵"
+                ],
+                explanation: "林銑十郎内閣は、蔵相に日本興業銀行総裁の結城豊太郎、日銀総裁に三井合名常務理事の池田成彬を起用し、軍部と財界の対立を解消して提携させる「軍財抱合」を推進しました！"
+            },
+            {
+                category: "11. 西安事件と第2次国共合作（1936〜1937年） (No.63)",
+                question: "1936年12月、旧満州軍閥の張学良が国民政府の蔣介石を監禁して「内戦停止・一致抗日」を迫った事件と、その結果として1937年9月に正式成立した統一戦線の組み合わせはどれか？",
+                correctAnswer: "事件：西安事件 ／ 統一戦線：第2次国共合作（抗日民族統一戦線）",
+                dummyAnswers: [
+                    "事件：柳条湖事件 ／ 統一戦線：第1次国共合作",
+                    "事件：五・三〇事件 ／ 統一戦線：反ファシズム人民戦線",
+                    "事件：済南事件 ／ 統一戦線：大東亜共栄圏"
+                ],
+                explanation: "張学良が起こした「西安事件」（1936.12）を契機に、1927年以来続いていた国民党（蔣介石）と共産党（毛沢東）の内戦が停止され、盧溝橋事件後の1937年9月に「第2次国共合作（抗日民族統一戦線）」が正式に成立しました！"
+            },
+            {
+                category: "12. 盧溝橋事件と日中戦争の勃発（1937年7月） (No.63)",
+                question: "1937（昭和12）年6月に貴族院議長から首相となって第1次内閣を組閣した人物と、その翌月の7月7日に北京郊外で日中両軍が衝突して日中戦争（支那事変）の直接の契機となった事件の組み合わせはどれか？",
+                correctAnswer: "首相：近衛文麿 ／ 事件：盧溝橋（ろこうきょう）事件",
+                dummyAnswers: [
+                    "首相：若槻礼次郎 ／ 事件：柳条湖事件",
+                    "首相：田中義一 ／ 事件：張作霖爆殺事件",
+                    "首相：東条英機 ／ 事件：真珠湾攻撃"
+                ],
+                explanation: "五摂家筆頭の公爵・近衛文麿は国民的人気を背景に1937年6月に第1次近衛内閣を組閣しましたが、7月7日の「盧溝橋事件」後、華北への派兵を決定して全面戦争（日中戦争）へと拡大させました！"
+            },
+            {
+                category: "13. 戦火の拡大・南京事件と国民政府の重慶遷都 (No.63)",
+                question: "1937年8月の第2次上海事変を経て、同年12月に日本軍が中国の首都・南京を占領した際の出来事と、その後の蔣介石率いる国民政府の対応として正しいものはどれか？",
+                correctAnswer: "南京占領時に日本軍が捕虜や多数の中国民間人を殺害する「南京事件」を引き起こし、国民政府は首都を奥地の重慶（じゅうけい）に移して徹底抗戦を続けた。",
+                dummyAnswers: [
+                    "南京占領と同時に蔣介石が無条件降伏文書に調印し、1937年末で日中戦争は完全に終結した。",
+                    "国民政府は首都を満州国の新京（長春）に移転し、日本の保護国となる条約を結んだ。",
+                    "日本軍は上海と南京から即時撤兵し、すべての占領地を中国共産党に引き渡した。"
+                ],
+                explanation: "日本軍は首都南京を陥落させれば国民政府は屈服すると見込んでいましたが、南京事件による抗日意識の高まりもあり、蔣介石は奥地の「重慶」に首都を移し、米・英・ソからの「援蔣ルート」（ビルマ・ルート、仏印ルート、新疆ルート）に支えられて徹底抗戦を続けました！"
+            },
+            {
+                category: "14. 第1次近衛声明（1938年1月）の史料読解 (No.63)",
+                question: "1938（昭和13）年1月、トラウトマン駐華ドイツ大使による和平工作を打ち切った第1次近衛内閣が発表した「第1次近衛声明」の有名な文言と、その歴史的帰結はどれか？",
+                correctAnswer: "文言：「帝国政府ハ爾後（じご）国民政府ヲ対手（あいて）トセズ」 ／ 帰結：和平交渉の道を自ら閉ざし、日中戦争の泥沼化・長期化を決定づけた。",
+                dummyAnswers: [
+                    "文言：「満蒙ハ帝国ノ生命線ナリ」 ／ 帰結：国際連盟からの即時脱退を決定づけた。",
+                    "文言：「国家ハ団体的人格者ニシテ最高機関ハ君主ナリ」 ／ 帰結：美濃部達吉の天皇機関説を擁護した。",
+                    "文言：「東亜ノ和平ヲ顧ミル所ナシト雖モ即時停戦ス」 ／ 帰結：重慶の蔣介石政権と単独講和を結んだ。"
+                ],
+                explanation: "プリントNo.63の史料の通り、第1次近衛声明（1938.1）で「国民政府ヲ対手トセズ」と宣言したため、戦争を終わらせる交渉相手を自ら否定することになり、日中戦争は出口のない長期戦へ陥りました！"
+            },
+            {
+                category: "15. 第2次・第3次近衛声明と汪兆銘政権 (No.63)",
+                question: "1938年11月の第2次近衛声明で表明されたスローガンと、重慶を脱出して1940年3月に南京で日本の傀儡政権（新国民政府）を樹立した人物の組み合わせはどれか？",
+                correctAnswer: "スローガン：東亜新秩序（とうあしんちつじょ）の建設 ／ 人物：汪兆銘（おうちょうめい）",
+                dummyAnswers: [
+                    "スローガン：五族協和・王道楽土 ／ 人物：溥儀（ふぎ）",
+                    "スローガン：内鮮一体・皇民化 ／ 人物：張学良（ちょうがくりょう）",
+                    "スローガン：八紘一宇・大東亜共栄圏 ／ 人物：毛沢東（もうたくとう）"
+                ],
+                explanation: "近衛内閣は第2次近衛声明（1938.11）で「東亜新秩序」建設を唱え、第3次近衛声明（1938.12）で近衛三原則（善隣友好・共同防共・経済提携）を示して国民政府副総裁の汪兆銘を重慶から脱出させ、1940年3月に南京に傀儡政権（新国民政府）を樹立させました！"
+            },
+            {
+                category: "16. 日ソ国境紛争：張鼓峰事件（1938年）とノモンハン事件（1939年） (No.63)",
+                question: "日中戦争の最中、1938年7〜8月に満州・朝鮮・ソ連国境付近で日ソ両軍が衝突した事件と、翌1939年5〜9月に満州・外モンゴル国境で関東軍がソ連・モンゴル機械化部隊に大敗した事件の組み合わせはどれか？",
+                correctAnswer: "1938年：張鼓峰（ちょうこほう）事件 ／ 1939年：ノモンハン事件",
+                dummyAnswers: [
+                    "1938年：尼港（にこう）事件 ／ 1939年：済南（さいなん）事件",
+                    "1938年：盧溝橋事件 ／ 1939年：柳条湖事件",
+                    "1938年：西安事件 ／ 1939年：五・三〇事件"
+                ],
+                explanation: "プリントNo.63の地図にある通り、1938年の「張鼓峰事件」、1939年の「ノモンハン事件」と相次いで日ソ武力衝突が起き、日本軍はソ連軍の圧倒的火力・機甲戦力の前に大きな損害を受けました！"
+            },
+            {
+                category: "17. 国民精神総動員運動（1937年〜） (No.63)",
+                question: "日中戦争開始後の1937年秋から政府が開始した、国民の思想や日常生活を戦時体制に動員する運動と、そこで掲げられた代表的なスローガンの組み合わせはどれか？",
+                correctAnswer: "運動：国民精神総動員運動 ／ スローガン：「ぜいたくは敵だ」「挙国一致・尽忠報国・堅忍持久」",
+                dummyAnswers: [
+                    "運動：農山漁村経済更生運動 ／ スローガン：「政費節減・民力休養」",
+                    "運動：地方改良運動 ／ スローガン：「閥族打破・憲政擁護」",
+                    "運動：三大事件建白運動 ／ スローガン：「自由民権・国会開設」"
+                ],
+                explanation: "「国民精神総動員運動」では「ぜいたくは敵だ」「欲しがりません勝つまでは」などの標語が掲げられ、パーマネントの禁止や国民服・もんぺの推奨など日常生活まで戦時色に染められていきました！"
+            },
+            {
+                category: "18. 企画院の創設と革新官僚（1937年） (No.63)",
+                question: "1937（昭和12）年10月、内閣調査局（初代長官吉田茂）・企画庁を統合して設立され、物資動員計画や生産拡充計画を立案して「経済の参謀本部」と呼ばれた機関は何か？",
+                correctAnswer: "企画院（きかくいん：革新官僚の拠点）",
+                dummyAnswers: [
+                    "枢密院（すうみついん：天皇の最高諮問機関）",
+                    "制度取調局（せいどとりしらべきょく）",
+                    "大政翼賛会（たいせいよくさんかい）"
+                ],
+                explanation: "プリントNo.63の系統図にある通り、内閣資源局・内閣調査局→企画庁→「企画院」（1937〜43）は、統制経済を推進する「革新官僚」の拠点として物資動員計画を担いました（1941年には和田博雄・勝間田清一らが治安維持法違反容疑で逮捕された企画院事件が発生）！"
+            },
+            {
+                category: "19. 国家総動員法（1938年）の史料読解と議会の形骸化 (No.63)",
+                question: "1938（昭和13）年4月に第1次近衛内閣のもとで制定された「国家総動員法」の内容と政治的意義として、最も適切なものはどれか？",
+                correctAnswer: "戦時に際し国防目的達成のため、帝国議会の協賛（審議）を経ずに政府の「勅令」のみで人的資源（労務・徴用）や物的資源（物資・資金・価格・言論出版）を統制できるようにし、議会の審議権を形骸化させた。",
+                dummyAnswers: [
+                    "戦時における軍部の独走を防ぐため、すべての軍事作戦と予算執行に帝国議会の事前承認を義務づけた。",
+                    "外国からの自由な輸入を奨励し、価格統制や配給制を法律で全面的に禁止した。",
+                    "満20歳以上のすべての男女に衆議院議員選挙権を付与することを定めた。"
+                ],
+                explanation: "プリントNo.63の史料（第1条：人的及物的資源ヲ統制運用、第4条：臣民ノ徴用、第8条：総動員物資ノ統制、第20条：新聞紙其ノ他ノ出版物ノ制限・禁止）の通り、白紙委任的な「勅令」によって議会の審議権が事実上骨抜きにされました！"
+            },
+            {
+                category: "20. 国家総動員法に基づく関係勅令 (No.63)",
+                question: "国家総動員法の制定後、同法に基づいて次々と発令された関係勅令の名称として、プリントNo.63に記載されている5つの組み合わせはどれか？",
+                correctAnswer: "国民徴用令 ・ 価格等統制令 ・ 賃金統制令 ・ 重要産業団体令 ・ 工場事業場管理令",
+                dummyAnswers: [
+                    "治安維持法 ・ 治安警察法 ・ 新聞紙法 ・ 出版法 ・ 行政執行法",
+                    "華族令 ・ 内閣官制 ・ 軍部大臣現役武官制 ・ 文官任用令 ・ 枢密院官制",
+                    "地租改正条例 ・ 徴兵令 ・ 学制 ・ 廃藩置県令 ・ 秩禄処分令"
+                ],
+                explanation: "国家総動員法に基づく重要勅令（1939〜41年発令）として、国民徴用令（強制労働動員）・価格等統制令（9・18ストップ令）・賃金統制令・重要産業団体令（統制会の設立）・工場事業場管理令の5つをセットで押さえましょう！"
+            },
+            {
+                category: "21. 電力国家管理法の制定（1938年） (No.63)",
+                question: "1938（昭和13）年、国家総動員法と同じ第73回帝国議会で制定され、軍需産業への安定した電力供給のために発送電事業を国家管理（国策会社・日本発送電株式会社の設立）とした法律は何か？",
+                correctAnswer: "電力国家管理法（でんりょくこっかかんりほう）",
+                dummyAnswers: [
+                    "鉄道国有法（てつどうこくゆうほう）",
+                    "重要産業統制法（じゅうようさんぎょうとうせいほう）",
+                    "鉱業条例（こうぎょうじょうれい）"
+                ],
+                explanation: "軍需重化学工業に不可欠な電力を国家統制下に置くため、1938年に「電力国家管理法」が制定され、全国の主要発電・送電設備を統合した国策会社「日本発送電株式会社」が設立されました！"
+            },
+            {
+                category: "22. 国民生活の統制：配給制と切符制 (No.63)",
+                question: "日中戦争の長期化による物資不足に対応するため、生活必需品の購入を厳しく制限する仕組みとして導入された「配給制」と「切符制」の例として適切なものはどれか？",
+                correctAnswer: "砂糖・マッチや衣料品（衣料切符）、主食の米（米穀通帳）などに切符制・配給制が導入され、自由に買い物できなくなった。",
+                dummyAnswers: [
+                    "生活必需品はすべて無料配布となり、貨幣や切符は一切不要になった。",
+                    "外国製の高級衣料品や贅沢品だけが特別に優先配給された。",
+                    "配給制は軍人家族のみに適用され、一般市民には戦後まで導入されなかった。"
+                ],
+                explanation: "1940年に砂糖・マッチの切符制が始まり、1941年に六大都市で米の通帳配給制、1942年には衣料切符制が導入されるなど、国民生活は厳しく統制されました！"
+            },
+            {
+                category: "23. 戦時経済下の産業別生産指数（1935〜1945年グラフ読解） (No.63)",
+                question: "プリントNo.63の「産業別生産指数（1935〜37年の平均＝100）」のグラフから読み取れる、日中戦争・太平洋戦争期の日本経済の構造変化として最も適切なものはどれか？",
+                correctAnswer: "軍需に直結する「鉄鋼」や「化学」の生産指数は1941〜1943年頃にかけて大きく上昇した一方、平和産業・民需である「繊維」は1937年をピークに急落し、「農産物」も低下を続けた。",
+                dummyAnswers: [
+                    "「繊維」と「農産物」の生産指数が1944年まで急上昇を続け、「鉄鋼」や「化学」はほぼゼロになった。",
+                    "すべての産業（鉄鋼・化学・農産物・繊維）が1945年まで一貫して右肩上がりに成長した。",
+                    "日中戦争開始と同時に「鉄鋼」と「化学」の生産が全面停止された。"
+                ],
+                explanation: "グラフの通り、軍需優先の物資動員計画のもとで「鉄鋼・化学（重化学工業）」へ資材・労働力が集中投下された結果、民需の「繊維」は企業整備（スクラップ供出）もあって激減し、「農産物」も労働力・肥料不足で低下しました！"
+            },
+            {
+                category: "24. プリントNo.63 総合まとめ（日中戦争と総力戦体制） (No.63)",
+                question: "1930年代のファシズムの台頭から日中戦争期の戦時体制に関する記述として、正しいものはどれか？",
+                correctAnswer: "二・二六事件後に統制派が主導権を握り、広田内閣で軍部大臣現役武官制が復活した。1937年の盧溝橋事件で日中戦争が始まると、近衛内閣は「国民政府ヲ対手トセズ」と声明して戦争を長期化させ、企画院や国家総動員法によって総力戦体制を築いた。",
+                dummyAnswers: [
+                    "二・二六事件後に皇道派が政権を握って軍縮を進め、盧溝橋事件は第1次近衛声明によって1ヶ月で平和解決した。",
+                    "天皇機関説問題では政府が美濃部達吉を全面擁護し、滝川事件でも京都帝国大学の学問の自由が完全に守られた。",
+                    "国家総動員法の制定により帝国議会の権限は大幅に強化され、政府の勅令はすべて廃止された。"
+                ],
+                explanation: "全24問お疲れさまでした！ファシズムの台頭（血盟団・五一五・滝川・天皇機関説・相沢・二二六）から広田・林内閣、日中戦争の勃発・長期化（盧溝橋・南京・第1〜3次近衛声明）、そして国家総動員法・企画院による総力戦体制まで完璧にマスターしました！"
+            }
+        ];
+
+        // State variables
+        let quizData = [];
+        let currentQuestionIdx = 0;
+        let score = 0;
+        let correctNum = 0;
+        let combo = 0;
+        let isAnswered = false;
+
+        const startScreen = document.getElementById('start-screen');
+        const quizScreen = document.getElementById('quiz-screen');
+        const resultScreen = document.getElementById('result-screen');
+        const mnemonicsModal = document.getElementById('mnemonics-modal');
+
+        // Fisher-Yates Shuffle Utility
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        // Initialize and randomize quiz questions & options
+        function prepareQuizData() {
+            const shuffledQuestions = shuffleArray(rawQuizData);
+            
+            quizData = shuffledQuestions.map(q => {
+                const allOptions = [q.correctAnswer, ...q.dummyAnswers];
+                const shuffledOptions = shuffleArray(allOptions);
+                const correctIndex = shuffledOptions.indexOf(q.correctAnswer);
+
+                return {
+                    category: q.category,
+                    question: q.question,
+                    options: shuffledOptions,
+                    answer: correctIndex,
+                    explanation: q.explanation
+                };
+            });
+        }
+
+        function startQuiz() {
+            sound.init();
+            sound.startBGM();
+            prepareQuizData();
+
+            currentQuestionIdx = 0;
+            score = 0;
+            correctNum = 0;
+            combo = 0;
+            isAnswered = false;
+
+            startScreen.classList.add('hidden');
+            resultScreen.classList.add('hidden');
+            quizScreen.classList.remove('hidden');
+
+            updateScoreDisplay();
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            isAnswered = false;
+            const q = quizData[currentQuestionIdx];
+
+            // Progress bar
+            const progressPct = ((currentQuestionIdx + 1) / quizData.length) * 100;
+            document.getElementById('progress-bar').style.width = `${progressPct}%`;
+            document.getElementById('question-number').textContent = `Q.${currentQuestionIdx + 1} / ${quizData.length}`;
+            document.getElementById('question-category').textContent = q.category;
+            document.getElementById('question-text').textContent = q.question;
+
+            // Reset explanation & next button
+            document.getElementById('explanation-card').classList.add('hidden');
+            document.getElementById('next-btn').classList.add('hidden');
+
+            // Generate shuffled option buttons
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+
+            q.options.forEach((optText, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'w-full text-left p-3.5 md:p-4 rounded-2xl border-2 border-gray-200 bg-white hover:bg-rose-50 hover:border-rose-300 transition-all flex items-center justify-between group shadow-sm';
+                btn.onclick = () => checkAnswer(idx);
+
+                btn.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <span class="w-7 h-7 rounded-full bg-rose-100 text-rose-800 group-hover:bg-rose-800 group-hover:text-white font-bold text-xs flex items-center justify-center shrink-0 transition-colors">
+                            ${idx + 1}
+                        </span>
+                        <span class="text-xs md:text-sm font-bold text-gray-800 leading-snug">${optText}</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-gray-300 group-hover:text-rose-800 transition-colors ml-2 shrink-0"></i>
+                `;
+                container.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(selectedIndex) {
+            if (isAnswered) return;
+            isAnswered = true;
+
+            const q = quizData[currentQuestionIdx];
+            const isCorrect = (selectedIndex === q.answer);
+            const buttons = document.getElementById('options-container').querySelectorAll('button');
+
+            buttons.forEach((btn, idx) => {
+                btn.disabled = true;
+                btn.classList.remove('hover:bg-rose-50', 'hover:border-rose-300');
+
+                if (idx === q.answer) {
+                    btn.classList.add('bg-green-100', 'border-green-500', 'text-green-900');
+                    const badge = btn.querySelector('span');
+                    badge.className = 'w-7 h-7 rounded-full bg-green-500 text-white font-bold text-xs flex items-center justify-center shrink-0';
+                    badge.innerHTML = '<i class="fa-solid fa-check"></i>';
+                } else if (idx === selectedIndex && !isCorrect) {
+                    btn.classList.add('bg-red-100', 'border-red-400', 'text-red-900');
+                    const badge = btn.querySelector('span');
+                    badge.className = 'w-7 h-7 rounded-full bg-red-500 text-white font-bold text-xs flex items-center justify-center shrink-0';
+                    badge.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+                }
+            });
+
+            const explanationCard = document.getElementById('explanation-card');
+            const resultIcon = document.getElementById('result-icon');
+            const resultText = document.getElementById('result-text');
+            const explanationText = document.getElementById('explanation-text');
+
+            if (isCorrect) {
+                sound.playCorrect();
+                score += 100 / quizData.length;
+                correctNum++;
+                combo++;
+
+                resultIcon.className = 'fa-solid fa-circle-check text-green-400 text-xl';
+                resultText.textContent = '正解！素晴らしい！';
+                resultText.className = 'font-extrabold text-sm md:text-base text-green-300';
+            } else {
+                sound.playWrong();
+                combo = 0;
+
+                resultIcon.className = 'fa-solid fa-circle-xmark text-red-400 text-xl';
+                resultText.textContent = `不正解... 正解は「${q.options[q.answer]}」`;
+                resultText.className = 'font-extrabold text-sm md:text-base text-red-300';
+            }
+
+            explanationText.textContent = q.explanation;
+            explanationCard.classList.remove('hidden');
+
+            updateScoreDisplay();
+            document.getElementById('next-btn').classList.remove('hidden');
+        }
+
+        function updateScoreDisplay() {
+            document.getElementById('current-score').textContent = Math.round(score);
+            const comboBadge = document.getElementById('combo-badge');
+            if (combo > 1) {
+                document.getElementById('combo-count').textContent = combo;
+                comboBadge.classList.remove('hidden');
+            } else {
+                comboBadge.classList.add('hidden');
+            }
+        }
+
+        function nextQuestion() {
+            currentQuestionIdx++;
+            if (currentQuestionIdx < quizData.length) {
+                loadQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        function showResult() {
+            sound.playFinish();
+            quizScreen.classList.add('hidden');
+            resultScreen.classList.remove('hidden');
+
+            const finalScoreVal = Math.round(score);
+            document.getElementById('final-score').textContent = finalScoreVal;
+            document.getElementById('correct-count-text').textContent = `${quizData.length}問中 ${correctNum}問 正解`;
+
+            const rankEl = document.getElementById('result-rank');
+            const commentEl = document.getElementById('result-comment');
+            const badgeEl = document.getElementById('result-badge');
+
+            if (finalScoreVal === 100) {
+                rankEl.textContent = '🏆 SSSランク：日中戦争 完全マスター！';
+                badgeEl.className = 'inline-block p-4 rounded-full bg-amber-100 text-amber-600 text-4xl mb-3 shadow-inner';
+                badgeEl.innerHTML = '<i class="fa-solid fa-crown"></i>';
+                commentEl.innerHTML = 'パーフェクト達成！日本ファシズムの台頭（血盟団・五一五・滝川・天皇機関説・相沢・二二六事件）、広田／林内閣、日中戦争の勃発・長期化、国家総動員法と企画院まで完全にマスターしました！';
+            } else if (finalScoreVal >= 80) {
+                rankEl.textContent = '🥇 Sランク：合格点達成！';
+                badgeEl.className = 'inline-block p-4 rounded-full bg-rose-100 text-rose-700 text-4xl mb-3 shadow-inner';
+                badgeEl.innerHTML = '<i class="fa-solid fa-award"></i>';
+                commentEl.innerHTML = '素晴らしい成績です！皇道派と統制派の抗争、第1〜3次近衛声明の推移、戦時経済統制の仕組みもしっかり整理できています！';
+            } else if (finalScoreVal >= 60) {
+                rankEl.textContent = '🥈 Aランク：あと一歩！';
+                badgeEl.className = 'inline-block p-4 rounded-full bg-sky-100 text-sky-600 text-4xl mb-3 shadow-inner';
+                badgeEl.innerHTML = '<i class="fa-solid fa-medal"></i>';
+                commentEl.innerHTML = '基本はバッチリです！下の「プリント63要点まとめ」ボタンから、1930年代の事件の年代順や国家総動員法の関係勅令を再確認しましょう！';
+            } else {
+                rankEl.textContent = '🥉 Bランク：復習しよう！';
+                badgeEl.className = 'inline-block p-4 rounded-full bg-slate-100 text-slate-500 text-4xl mb-3 shadow-inner';
+                badgeEl.innerHTML = '<i class="fa-solid fa-book-open"></i>';
+                commentEl.innerHTML = 'まずは下の「プリント63要点まとめ」を開いて、二・二六事件前後の流れ・盧溝橋事件と近衛声明・戦時体制強化の3つの柱をチェックしよう！';
+            }
+        }
+
+        function toggleMnemonicsModal() {
+            mnemonicsModal.classList.toggle('hidden');
+        }
+    </script>
+</body>
+</html>
